@@ -1,0 +1,34 @@
+import { fa, el, calm } from './ui.js';
+import { Lake } from './lake.js';
+import DATA from '../data/future.js';
+
+const $ = (s) => document.querySelector(s), works = DATA.proposals, small = matchMedia('(max-width: 900px)');
+// what a person may have, and which works each of them makes possible (every one of the list is needed)
+const HAVE = [['readers', 'چند فارسی‌زبان دقیق'], ['ears', 'سی شنونده'], ['letters', 'کسی برای نامه و قرارداد'], ['money', 'چند صد یورو'], ['voice', 'گوینده و استودیو'], ['learner', 'متخصص یادگیری ماشین']];
+const PLAN = [['کسره', 'readers'], ['نیم‌فاصله', 'readers'], ['آزمون خواندن', 'readers'], ['گوش آدم‌ها', 'ears'], ['رضایت گوینده', 'letters'], ['آهنگ پرسش', 'readers', 'ears'], ['صدای دوم', 'readers', 'ears', 'letters'], ['ضبط‌های بیشتر', 'readers', 'ears'], ['کسرهٔ دستی', 'readers', 'letters', 'money'], ['گویندهٔ تازه', 'voice', 'letters', 'money', 'ears'], ['ریتم', 'learner', 'readers', 'ears'], ['موج صدا', 'learner', 'ears']];
+const on = new Set(['readers']), can = (i) => PLAN[i].slice(1).every((k) => on.has(k)), height = (i) => (can(i) ? .86 + .14 * Math.abs(Math.sin(i * 2.4 + 1)) : .15 + .03 * Math.abs(Math.sin(i * 1.7)));
+const shape = () => (small.matches ? { tall: .21, shore: .095 } : { tall: .37, shore: .235 });
+let lake; try { lake = new Lake($('#lake'), { trees: works.map((_, i) => height(i)), time: 'noon', fit: false, wide: .92, slim: .1, ...shape() }); lake.set({ prog: 1.2 }); small.addEventListener('change', () => lake.set(shape())); } catch (e) { console.warn('the lake stays a picture:', e.message); }
+
+const list = $('#grove'); works.forEach((w, i) => list.append(el('li', {}, el('a', { href: `#work-${i}`, textContent: PLAN[i][0], title: w.title }))));
+list.addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) $(a.getAttribute('href')).open = true; });
+function show() { const n = works.filter((_, i) => can(i)).length, first = works.findIndex((_, i) => can(i)); [...list.children].forEach((li, i) => li.classList.toggle('up', can(i))); lake?.grow(works.map((_, i) => height(i))); $('#count').replaceChildren(el('b', { textContent: fa(n) }), ` کار از ۱۲ کار شدنی است. ${first < 0 ? (on.size > 1 ? 'این‌ها هنوز کافی نیست؛ یکی دیگر را هم روشن کن.' : on.size ? 'این به‌تنهایی کافی نیست؛ یکی دیگر را هم روشن کن.' : 'یکی از دکمه‌های بالا را روشن کن.') : 'اول از همه: '}`, ...(first < 0 ? [] : [el('a', { href: `#work-${first}`, textContent: works[first].title, onclick: () => { $(`#work-${first}`).open = true; } }), `، ${works[first].effort}.`])); }
+const have = $('#have'); have.append(el('button', { type: 'button', disabled: true, textContent: 'همین مک' })); for (const [k, title] of HAVE) { const b = el('button', { type: 'button', textContent: title, attr: { 'aria-pressed': on.has(k) } }); b.onclick = () => { on.has(k) ? on.delete(k) : on.add(k); b.setAttribute('aria-pressed', on.has(k)); show(); }; have.append(b); } show();
+
+// the trees stop below the line that counts them, whatever the size of the window
+const fit = () => { const L = $('#lake').getBoundingClientRect(), c = $('#count').getBoundingClientRect(), span = L.height * (1 - (small.matches ? .095 : .235)); lake?.set({ tall: Math.max(.12, Math.min(small.matches ? .21 : .37, (L.top + span - c.bottom - 18) / span / 1.08)) }); }; fit(); new ResizeObserver(fit).observe($('.hero')); new ResizeObserver(fit).observe($('#count')); new ResizeObserver(fit).observe($('#have'));
+
+const SUM = ['رایگان', '۳۱۰ تا ۱٬۱۰۰ یورو', 'بیش از ۱٬۴۰۰ یورو'], COUNT = [6, 9, 12];
+DATA.packages.forEach((p, i) => { const stand = el('div', { className: 'stand', attr: { 'aria-hidden': 'true' } }); for (let k = 0; k < COUNT[i]; k++) stand.append(el('i', { attr: { style: `height:${38 + 28 * Math.abs(Math.sin(k * 2.1 + i))}px` } }));
+  const dl = el('dl'); for (const [t, d] of [['زمان', p.time], ['آدم', p.people], ['داده', p.data], ['رایانه', p.compute]]) dl.append(el('dt', { textContent: t }), el('dd', { textContent: d }));
+  $('#terraces').append(el('li', {}, el('div', {}, stand, el('h3', { textContent: p.name }), el('p', { className: 'sum', textContent: SUM[i] }), el('p', {}, el('a', { href: '#works', textContent: ['کارهای ۱ تا ۶', 'کارهای ۱ تا ۹', 'همهٔ ۱۲ کار'][i] }), '. ', p.for_whom), i ? el('p', { textContent: p.money }) : ''), dl, el('div', { className: 'get' }, el('h3', { textContent: 'چه به دست می‌آید' }), el('p', { textContent: p.expected })))); });
+
+works.forEach((w, i) => { const need = el('div', { className: 'need' }), text = (h, v, t = [v ?? ''].flat().filter(Boolean).join('، ')) => (t ? [el('h4', { textContent: h }), el('p', { textContent: t })] : []);
+  if (w.data.length) need.append(el('h4', { textContent: 'داده' }), el('ul', {}, ...w.data.map((d) => el('li', {}, /^https/.test(d.url) ? el('a', { href: d.url, dir: 'auto', textContent: d.name }) : el('b', { textContent: d.name }), `، ${d.size}، ${d.licence}`)))); need.append(...text('زمان (برآورد)', w.effort), ...text('رایانه', w.compute), ...text('آدم', w.people), ...text('هزینه', w.money), ...text('اجازه', w.permission), ...text('پیش‌نیاز', w.depends_on));
+  const main = el('div', {}, ...text('چرا', w.why), el('h4', { textContent: 'چه باید کرد' }), el('ol', {}, ...w.work.map((t) => el('li', { textContent: t }))), ...text('چه انتظاری داشته باشیم', w.effect), ...text('از کجا بفهمیم که بهتر شد', w.measure), el('h4', { textContent: 'منبع‌ها' }), el('ul', { className: 'src' }, ...w.sources.filter((s) => !s.endsWith('.json')).map((s) => { const r = s.match(/^reports\/(\w+)\.md(.*)$/); return el('li', {}, /^https/.test(s) ? el('a', { href: s, dir: 'ltr', textContent: s.replace(/^https:\/\/(www\.)?/, '') }) : r ? el('a', { href: `reports/${r[1]}.html`, textContent: (r[1] === 'final' ? 'گزارش پایانی' : 'دفتر آزمایش‌ها') + r[2] }) : s); })));
+  $('#list').append(el('details', { id: `work-${i}` }, el('summary', {}, el('h3', { textContent: `${fa(i + 1)}. ${w.title}` }), el('span', { className: 'sure', textContent: w.confidence, attr: { 'data-c': w.confidence } }), el('span', { textContent: [w.effort, ...PLAN[i].slice(1).map((k) => HAVE.find((h) => h[0] === k)[1])].join('، ') })), el('div', { className: 'work' }, main, need))); });
+for (const x of DATA.not_worth_it) $('#weeds').append(el('article', {}, el('h3', { textContent: x.idea }), el('p', { textContent: x.why })));
+$('#table').append(el('thead', {}, el('tr', {}, ...['چه چیزی', 'قیمت', 'تاریخ'].map((t) => el('th', { textContent: t, attr: { scope: 'col' } })))), el('tbody', {}, ...DATA.prices_checked.map((p) => el('tr', {}, el('th', { attr: { scope: 'row' } }, el('a', { href: p.url, textContent: p.what })), el('td', { textContent: p.price }), el('td', { textContent: p.date })))));
+if (/^#work-\d+$/.test(location.hash)) { const d = $(location.hash); if (d) { d.open = true; d.scrollIntoView(); } }
+
+document.documentElement.classList.add('awake');

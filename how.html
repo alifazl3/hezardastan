@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هزاردستان چطور ساخته شد</title>
+<meta name="description" content="پانزده ساعت کار روی یک مک: ۴۴ آزمایش، رشد صدا از گام صفر تا آخر، مسیر یک جمله از نوشته تا صدا، سنجه‌ها، خطاها و همهٔ گزارش‌ها.">
+<meta name="theme-color" content="#10292b">
+<meta property="og:title" content="هزاردستان چطور ساخته شد"><meta property="og:description" content="از نیمه‌شب تا بعدازظهر، یک مک و چهل‌وچهار آزمایش."><meta property="og:type" content="article"><meta property="og:image" content="https://alifazl3.github.io/hezardastan/img/card-night.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="fa_IR">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/forest.css"><link rel="stylesheet" href="css/how.css">
+<link rel="modulepreload" href="js/ui.js"><link rel="modulepreload" href="js/lake.js"><link rel="modulepreload" href="js/rest.js"><link rel="modulepreload" href="data/experiments.js"><link rel="modulepreload" href="data/story.js"><link rel="modulepreload" href="data/rings.js"><link rel="modulepreload" href="data/xray.js"><link rel="modulepreload" href="data/machine.js"><link rel="modulepreload" href="data/shelf.js">
+<noscript><style>.asleep { display: block; }</style></noscript><script>addEventListener('load', () => document.documentElement.classList.contains('awake') || document.documentElement.classList.add('broken'));</script>
+<script type="module" src="js/how.js"></script>
+</head>
+<body data-time="night">
+<a class="skip" href="#main">رفتن به متن</a>
+<header class="bar">
+  <a class="home" href="index.html" aria-label="هزاردستان، صفحهٔ اصلی"><picture><source media="(max-width: 760px)" srcset="img/mark-night.svg" width="970" height="690"><img src="img/logo-night.svg" alt="" width="1664" height="452"></picture></a>
+  <nav aria-label="صفحه‌ها"><a href="index.html">استفاده</a><a href="how.html" aria-current="page">چطور ساخته شد</a><a href="next.html">قدم بعدی</a></nav>
+</header>
+
+<main id="main">
+<p class="asleep">بخشی از این صفحه خالی است، چون اسکریپت‌هایش اجرا نشده‌اند. صفحه را یک بار تازه کن؛ اگر درست نشد، جاوااسکریپت را روشن کن و صفحه را از نشانی وب باز کن، نه از روی فایل.</p>
+<section class="hero">
+  <div class="lake night"><canvas id="lake" aria-hidden="true"></canvas></div>
+  <h1>از نیمه‌شب تا بعدازظهر</h1>
+  <p class="lead">هزاردستان در پانزده ساعت و با چهل‌وچهار آزمایش روی یک مک ساخته شد. هر سرو یک آزمایش است؛ رویش بزن.</p>
+  <ul class="key" aria-label="رنگ سروها"><li data-v="موفق">موفق، ۲۴</li><li data-v="سنجش">فقط سنجش، ۱۳</li><li data-v="ناموفق">ناموفق، ۵</li><li data-v="دوگانه">نیمه‌موفق، ۲</li><li class="plain">بلندی یعنی مدت آزمایش؛ مدت شش سرو کم‌رنگ ثبت نشده است.</li></ul>
+  <fieldset class="trees" id="trees"><legend class="hide">آزمایش‌ها، از راست به چپ به ترتیب شماره</legend></fieldset>
+  <article class="card" id="card" data-v="موفق"><div class="top"><h3 aria-live="polite" aria-level="2">نخستین جملهٔ فارسی</h3><p class="when">آزمایش ۰۰۱، موفق، ساعت ۰۳:۲۵ تا ۰۳:۴۶</p><div class="turn"><button class="drop" type="button" id="before">قبلی</button><button class="drop" type="button" id="after">بعدی</button><a id="record" href="reports/experiments.html#e001">شرح کامل</a></div></div><div class="say2"><p class="ask">آیا شبکه‌ای که انگلیسی حرف زدن را یاد گرفته است، با چند هزار گام آموزش، فارسی حرف می‌زند؟</p><p class="did"><b>چه کردیم:</b> <span>از وزن‌های انگلیسی مدل کوچک tiny-voca شروع کردیم؛ وزن‌ها عددهایی‌اند که آموخته‌های شبکه در آن‌ها ذخیره می‌شود. بعد آن را ۳٬۰۰۰ گام با ۴٫۹ ساعت از صدای گویندهٔ مجموعهٔ Mana آموزش دادیم.</span></p></div><div class="say3"><p class="got"><b>چه شد:</b> <span>پیش از آموزش، بازشناس گفتار، برنامه‌ای که صدا را به نوشته برمی‌گرداند، ۳۷٫۶ درصد حرف‌ها را اشتباه می‌شنید و پس از ۲۵۰ گام، یعنی ۲۵۰ اصلاح کوچک، فقط ۳٫۶ درصد. از گام ۵۰۰ تا ۱٬۵۰۰ این خطا ۱٫۲ درصد ماند و بیشترش تفاوت املا بود.</span></p><p class="learned"><b>چه یاد گرفتیم:</b> <span>شبکه‌ای که از پیش انگلیسی می‌دانست، حدود دو دقیقه پس از شروع آموزش، نخستین جملهٔ فهمیدنی فارسی را گفت.</span></p></div></article>
+</section>
+
+<section class="ashore" id="grow" aria-labelledby="h-grow"><div class="wrap grow">
+  <div class="trunk"><canvas id="rings" aria-hidden="true"></canvas></div>
+  <div class="tale">
+    <h2 id="h-grow">صدا چطور بزرگ شد</h2>
+    <p>یک جمله، در نه لحظه از آموزش. هر حلقهٔ این تنه موج صدای یکی از آن لحظه‌هاست: حلقهٔ وسط صدای پیش از آموزش فارسی است و حلقهٔ کنار پوست صدای آخر.</p>
+    <p class="line">هزاردستان نام دیگر بلبل است؛ پرنده‌ای که با آواز خوشش شناخته می‌شود.</p>
+    <fieldset class="stops" id="stops"><legend class="hide">لحظه‌های آموزش</legend></fieldset>
+    <div class="heard" aria-live="polite"><p id="stage"></p><p class="soft">بازشناس گفتار، یعنی برنامهٔ تبدیل گفتار به متن، این را شنید:</p><p class="line" id="heard"></p></div>
+    <p class="do"><button class="gel" id="playring" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.2v11.6a.8.8 0 0 0 1.2.7l9.2-5.8a.8.8 0 0 0 0-1.4L4.2 1.5A.8.8 0 0 0 3 2.2Z"/></svg><span>این لحظه را بشنو</span></button></p>
+  </div>
+</div><div class="wrap"><details class="fold" id="terms" style="margin-top: clamp(36px, 5vw, 72px)"><summary>معنی واژه‌های فنی این صفحه</summary><ul id="glossary" class="notes"></ul></details></div></section>
+
+<section id="through" aria-labelledby="h-through">
+  <div class="wrap"><h2 id="h-through">یک جمله، از نوشته تا صدا</h2><p>برنامه همین راه را برای هر جمله می‌رود. همهٔ ردیف‌ها روی یک خط زمان‌اند، از راست به چپ، و همهٔ مقدارها خروجی واقعی برنامه برای همین جمله است.</p>
+  <p>خوانش را شبکهٔ آمادهٔ <bdi>persian-g2p-tiny</bdi> حدس می‌زند و واژه‌نامه، قاعده‌ها و پنج شبکهٔ کوچکِ کسره، ساختهٔ همین پروژه، درستش می‌کنند. صدا را شبکه‌ای با ۴٫۵ میلیون پارامتر می‌سازد که از مدل انگلیسی <bdi>tiny-voca</bdi> شروع شد و با ۱۲٫۹ ساعت ضبط یک گوینده فارسی یاد گرفت. همه با هم ۵۹ مگابایت است.</p>
+  <p class="do"><button class="gel" id="playx" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.2v11.6a.8.8 0 0 0 1.2.7l9.2-5.8a.8.8 0 0 0 0-1.4L4.2 1.5A.8.8 0 0 0 3 2.2Z"/></svg><span>بشنو و دنبال کن</span></button></p></div>
+  <div class="xray" id="xray" tabindex="0" role="group" aria-label="ردیف‌های زمان جمله"></div>
+</section>
+
+<section id="stand" aria-labelledby="h-stand"><div class="wrap">
+  <h2 id="h-stand">چقدر فهمیده می‌شود، چقدر درست می‌خواند</h2>
+  <p>دو بازشناس گفتار هم صدای هزاردستان را نوشتند و هم ضبط دو گویندهٔ واقعی از همان جمله‌ها را. خط روشن، ضبط انسان است. هر ستاره می‌گوید صدای برنامه چند واحد درصد بیشتر یا کمتر از آن اشتباه شنیده شد و خط دو سوی ستاره بازهٔ اطمینان ۹۵ درصد است. «خود گوینده» کسی است که برنامه صدایش را یاد گرفته و «گویندهٔ دوم» صدای دیگر همان مجموعه است. این نمره می‌گوید حرف‌ها فهمیده می‌شود، نه اینکه صدا طبیعی است.</p>
+  <figure id="forest" class="plot"></figure>
+  <div class="turned" id="turned"></div>
+  <p class="soft judge">در هر سه عدد، داور درست و غلط هوش مصنوعی بود، نه آدم.</p>
+</div></section>
+
+<section id="night" aria-labelledby="h-night"><div class="wrap">
+  <h2 id="h-night">شب چطور به روز رسید</h2>
+  <p>بیست لحظه از ۰۰:۲۸ تا ۱۵:۲۴، از راست به چپ. صبح که می‌شود، آسمان این ردیف هم روشن می‌شود.</p>
+  <p class="do walk"><button class="drop" type="button" id="earlier">ساعت‌های قبل</button><button class="drop" type="button" id="later">ساعت‌های بعد</button></p></div>
+  <div class="sky" id="sky" tabindex="0" role="group" aria-label="رویدادها از نیمه‌شب تا بعدازظهر، از راست به چپ"><ol class="hours" id="hours"></ol></div>
+</section>
+
+<section id="mac" aria-labelledby="h-mac"><div class="wrap">
+  <h2 id="h-mac">مک در این ساعت‌ها چه کشید</h2>
+  <p>۸ ساعت و ۲۲ دقیقه آموزش و دست‌کم ۰٫۴ کیلووات‌ساعت برق. دو بار هم فشار حافظه بحرانی شد؛ هر بار آموزش خودش ایستاد و بعد از همان‌جا ادامه یافت. زمان از راست به چپ است و جای خالی یعنی در آن ساعت چیزی ثبت نشده.</p>
+  <div class="charts" id="charts"></div>
+  <details class="fold"><summary>جدول کامل منابع</summary><div class="reach"><table id="resources"></table></div></details>
+</div></section>
+
+<section id="wrong" aria-labelledby="h-wrong"><div class="wrap">
+  <h2 id="h-wrong">چه چیزهایی خراب شد</h2>
+  <p>بعضی از این خطاها را خود برنامه گرفت، بعضی را بازبین‌ها، و بعضی ساعت‌ها پنهان ماند.</p>
+  <div class="scars" id="scars"></div>
+  <details class="fold"><summary>همهٔ ۲۹ خطای ثبت‌شده</summary><div id="errors"></div></details>
+</div></section>
+
+<section id="reports" aria-labelledby="h-reports"><div class="wrap">
+  <h2 id="h-reports">همهٔ گزارش‌ها</h2>
+  <p>دفترهای همان روز. گفت‌وگوی خصوصی، نام سامانهٔ هوش مصنوعی، منطقهٔ زمانی، نشانی پوشه‌ها، نمودارها و چند سطر که فقط به کار صاحب پروژه می‌آمد از آن‌ها برداشته شده است. <span id="code">کد و خود برنامه هنوز منتشر نشده‌اند.</span></p>
+  <ul class="shelf" id="shelf"></ul>
+  <details class="fold"><summary>۵۳ تصمیم با دلیلشان، و یک پیشنهاد باز</summary><div id="decisions"></div></details>
+  <details class="fold"><summary>هفت بار آموزش، از fa1 تا fa6</summary><div class="reach"><table id="runs"></table></div></details>
+  <details class="fold"><summary>آنچه این عددها نمی‌گویند، ۳۶ نکته</summary><ul id="limits" class="notes"></ul></details>
+  <details class="fold" id="sources"><summary>منبع‌ها و مجوزها</summary><div class="reach"><table id="owed"></table></div></details>
+</div></section>
+
+<nav class="paths" aria-label="صفحه‌های دیگر">
+  <a class="day" href="next.html"><img src="img/lake-spring.webp" alt="" loading="lazy">قدم بعدی</a>
+  <a class="day" href="index.html"><img src="img/lake-morning.webp" alt="" loading="lazy">استفاده</a>
+</nav>
+</main>
+<footer><div class="wrap">
+  <img src="img/logo-night.webp" alt="هزاردستان" width="1400" height="485" loading="lazy">
+  <div>
+    <p>کد، آزمایش‌ها و گزارش‌ها را یک سامانهٔ هوش مصنوعی زیر نظر صاحب پروژه نوشته است. ویراستاران و بازبین‌هایی که در این صفحه آمده‌اند هم هوش مصنوعی بودند؛ صدای نهایی را یک آدم شنید و پذیرفت.</p>
+    <p>صدای برنامه از ضبط‌های آزاد مجموعهٔ <a href="https://huggingface.co/datasets/MahtaFetrat/Mana-TTS">Mana</a> یاد گرفته شده و ساختگی است؛ آن را به نام هیچ آدم واقعی‌ای پخش نکن. آن ضبط‌ها مجوز آزاد CC0 دارند، ولی رضایت خود گوینده به صدای ساختگی جایی ثبت نشده است؛ تا وقتی ثبت نشود، این صدا فقط برای کار شخصی و پژوهشی است.</p>
+    <p>این پروژه به گروه فناوری هزاردستان ربطی ندارد.</p>
+  </div>
+</div></footer>
+</body>
+</html>

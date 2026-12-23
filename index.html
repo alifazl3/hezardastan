@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>هزاردستان، برنامه‌ای که فارسی را می‌خواند</title>
+<meta name="description" content="هزاردستان متن فارسی را به صدا تبدیل می‌کند؛ روی مک خودت، بدون اینترنت. نمونه‌ها را بشنو، دستورت را بساز و راهش بینداز.">
+<meta name="theme-color" content="#b4d8cc">
+<meta property="og:title" content="هزاردستان"><meta property="og:description" content="بنویس، می‌خواند. متن فارسی به صدا، بدون اینترنت."><meta property="og:type" content="website"><meta property="og:image" content="https://alifazl3.github.io/hezardastan/img/card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta property="og:locale" content="fa_IR">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/forest.css"><link rel="stylesheet" href="css/home.css">
+<link rel="modulepreload" href="js/ui.js"><link rel="modulepreload" href="js/lake.js"><link rel="modulepreload" href="js/rest.js"><link rel="modulepreload" href="js/chrome.js"><link rel="modulepreload" href="js/mark.js"><link rel="modulepreload" href="js/links.js"><link rel="modulepreload" href="data/sound.js">
+<noscript><style>.asleep { display: block; }</style></noscript><script>addEventListener('load', () => document.documentElement.classList.contains('awake') || document.documentElement.classList.add('broken'));</script>
+<script type="module" src="js/home.js"></script>
+</head>
+<body data-time="morning">
+<a class="skip" href="#main">رفتن به متن</a>
+<header class="bar">
+  <a class="home" href="index.html" aria-label="هزاردستان، صفحهٔ اصلی"><picture><source media="(max-width: 760px)" srcset="img/mark.svg" width="970" height="690"><img src="img/logo.svg" alt="" width="1664" height="452"></picture></a>
+  <nav aria-label="صفحه‌ها"><a href="index.html" aria-current="page">استفاده</a><a href="how.html">چطور ساخته شد</a><a href="next.html">قدم بعدی</a></nav>
+</header>
+
+<main id="main">
+<p class="asleep">بخشی از این صفحه خالی است، چون اسکریپت‌هایش اجرا نشده‌اند. صفحه را یک بار تازه کن؛ اگر درست نشد، جاوااسکریپت را روشن کن و صفحه را از نشانی وب باز کن، نه از روی فایل.</p>
+<section class="hero">
+  <div class="lake morning"><canvas id="lake" aria-hidden="true"></canvas></div>
+  <div class="bird" id="perch"><img src="img/perch.webp" alt="بلبلی از فلز صیقلی که بال آن یک برگ است، روی شاخه نشسته و نوکش به آواز باز است" width="1400" height="1000" fetchpriority="high"><canvas id="bird" aria-hidden="true"></canvas></div>
+  <div class="say">
+    <h1>بنویس، <span>می‌خواند</span></h1>
+    <p class="lead">هزاردستان متن فارسی را به صدا تبدیل می‌کند؛ روی مک خودت، بدون اینترنت.</p>
+    <p class="do"><button class="gel" id="play" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.2v11.6a.8.8 0 0 0 1.2.7l9.2-5.8a.8.8 0 0 0 0-1.4L4.2 1.5A.8.8 0 0 0 3 2.2Z"/></svg><span>گوش کن</span></button><a class="drop" href="#start">راه‌اندازی</a></p>
+  </div>
+  <figure class="verse"><blockquote class="words" id="verse">بلبل ز شاخ سرو به گلبانگ پهلوی می‌خواند دوش درس مقامات معنوی</blockquote><figcaption class="hide">حافظ</figcaption></figure>
+</section>
+
+<section class="flock ashore" id="sounds" aria-labelledby="h-sounds">
+  <div class="wrap"><h2 id="h-sounds">روی هر بلبل بزن، می‌خواند</h2><p class="soft">هرچه می‌شنوی ساختهٔ خود برنامه است. سروهای بالای صفحه هم از صدای همان بیت حافظ ساخته شده‌اند: هر جا صدا بلندتر است، سرو بلندتر است. برای آن بیت دو ویرگول هم به برنامه دادیم، پس از «پهلوی» و «دوش»؛ بی آن‌ها دو کسره را غلط می‌خواند.</p></div>
+  <div class="reach"><div class="stage" id="stage"><img class="limb" src="img/branch.webp" alt="" width="2520" height="520" loading="lazy"></div></div>
+  <div class="wrap"><p class="big words" id="said" aria-live="off"></p></div>
+</section>
+
+<section id="make" aria-labelledby="h-make"><div class="wrap">
+  <h2 id="h-make">متنت را بنویس، دستورش را بردار</h2><p>اینجا فقط جملهٔ نمونه صدا دارد. برای متن خودت، پایین همین بخش دستوری ساخته می‌شود؛ پس از <a href="#start">راه‌اندازی</a>، آن را در ترمینال مک بچسبان و <bdi>Return</bdi> را بزن. فایل صدا در پوشهٔ <bdi>hezardastan</bdi> ساخته می‌شود و با دو بار کلیک پخش می‌شود.</p>
+  <form class="maker" id="maker">
+    <div><label for="text">متن</label><textarea id="text" rows="4" spellcheck="false"></textarea></div>
+    <div><fieldset class="picks"><legend>سرعت</legend><div id="speed"></div></fieldset><fieldset class="picks"><legend>سرزندگی آهنگ صدا</legend><div id="lively"></div></fieldset></div>
+    <div class="see"><canvas id="grove" role="img" aria-label="بلندی صدا در طول جمله، به شکل ردیفی از سروها"></canvas></div>
+    <div class="get">
+      <div class="do"><button class="gel" id="hear" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.2v11.6a.8.8 0 0 0 1.2.7l9.2-5.8a.8.8 0 0 0 0-1.4L4.2 1.5A.8.8 0 0 0 3 2.2Z"/></svg><span>با همین تنظیم بشنو</span></button><span class="soft" id="hint" role="status"></span></div>
+      <div class="codebox"><pre><code id="cmd"></code></pre></div>
+    </div>
+  </form>
+</div></section>
+
+<section id="fix" aria-labelledby="h-fix"><div class="wrap fixes">
+  <h2 id="h-fix">اگر بد خواند، یک نشانه بگذار</h2>
+  <p>در فارسی زیر و زبر را نمی‌نویسیم و برنامه باید حدس بزند. هر جا حدسش غلط بود، یک ویرگول یا همان زیر و زبر کافی است. روی واژهٔ سرخ بزن و فرقش را بشنو.</p>
+  <div class="try" data-clip="lion"><p class="big"><button type="button" class="word" data-off="شیر" data-on="شیر،" aria-pressed="false">شیر</button> سلطان جنگل است.</p><p class="is" role="status">می‌خواند <q>شیرِ سلطانِ جنگل است</q>، که معنا ندارد.</p></div>
+  <div class="try" data-clip="seal"><p class="big">این <button type="button" class="word" data-off="مهر" data-on="مُهر" aria-pressed="false">مهر</button> پای نامه است.</p><p class="is" role="status">می‌خواند <q>مِهر</q>، یعنی محبت یا ماه مهر.</p></div>
+  <p class="soft keys">روی صفحه‌کلید استاندارد فارسی مک، <bdi>Shift+Y</bdi> زیر می‌نویسد، <bdi>Shift+U</bdi> زبر و <bdi>Shift+T</bdi> پیش.</p>
+</div></section>
+
+<section id="start" aria-labelledby="h-start"><div class="wrap">
+  <h2 id="h-start">یک بار راهش بینداز</h2>
+  <p>مک با تراشهٔ اپل، <bdi>macOS 14</bdi> یا تازه‌تر و یک گیگابایت جای خالی لازم است. تراشه و نسخهٔ سیستم را در منوی اپل، <bdi>About This Mac</bdi>، می‌بینی. اینترنت فقط برای همین یک بار لازم است.</p>
+  <ol class="trail">
+    <li><h3>برنامه را بگیر و باز کن</h3><p>کد و صدا با هم در یک فایل، ۵۴ مگابایت. باز که شد، پوشهٔ <bdi>hezardastan</bdi> باید در <bdi>Downloads</bdi> باشد. فقط برای کار شخصی و پژوهشی.</p><p class="do"><a class="gel" id="get" aria-disabled="true">دریافت هزاردستان</a><span class="soft" id="pending">خود برنامه هنوز منتشر نشده است؛ پیش از آن رضایت گوینده لازم است.</span></p></li>
+    <li><h3>پایتون <bdi>3.13</bdi> را نصب کن</h3><p>از سایت رسمی پایتون بگیر و با دو بار کلیک نصبش کن؛ حدود ۷۱ مگابایت. نسخهٔ تازه‌تر را نگیر، چون دستورهای پایین فقط با <bdi>3.13</bdi> کار می‌کنند.</p><p class="do"><a class="drop" href="https://www.python.org/ftp/python/3.13.17/python-3.13.17-macos11.pkg">دریافت پایتون <bdi>3.13</bdi></a></p></li>
+    <li><h3>چهار بستهٔ لازم را نصب کن</h3><p>کلیدهای <bdi>⌘ Space</bdi> را با هم بزن، <bdi>Terminal</bdi> بنویس و بازش کن. این سه خط را کپی کن، آنجا بچسبان، <bdi>Return</bdi> را بزن و صبر کن تا <bdi>Successfully installed</bdi> بیاید. بسته‌ها، حدود ۱۴۳ مگابایت، در همان پوشه می‌نشینند و به بقیهٔ مک دست نمی‌زنند.</p><div class="codebox"><pre><code>cd ~/Downloads/hezardastan &amp;&amp;
+python3.13 -m venv .venv &amp;&amp;
+.venv/bin/pip install --no-cache-dir torch==2.16.0 numpy==2.5.5 safetensors==0.8.0 soundfile==0.14.0</code></pre></div></li>
+    <li><h3>بگو بخواند</h3><p>بار اول چند ثانیه و بعد از آن حدود دو ثانیه طول می‌کشد.</p><div class="codebox"><pre><code>bin/hz say 'سلام، حال شما چطور است؟' <span class="nb">-o salam.wav</span>
+afplay salam.wav</code></pre></div></li>
+  </ol>
+  <details class="help"><summary>اگر ترمینال خطا داد</summary><dl>
+    <dt><bdi>command not found: python3.13</bdi></dt><dd>پایتون <bdi>3.13</bdi> نصب نیست. نصبش کن، یک پنجرهٔ تازهٔ ترمینال باز کن و سه خط نصب را دوباره وارد کن.</dd>
+    <dt><bdi>no such file or directory</bdi></dt><dd>ترمینال در پوشهٔ برنامه نیست؛ هر پنجرهٔ تازه همین‌طور است. اول <bdi>cd ~/Downloads/hezardastan</bdi> را وارد کن. اگر همین هم خطا داد، پوشهٔ برنامه را به <bdi>Downloads</bdi> ببر.</dd>
+    <dt>«محیط پایتون پروژه پیدا نشد» یا <bdi>No module named</bdi></dt><dd>نصب چهار بسته تمام نشده است. همان سه خط را دوباره وارد کن.</dd>
+    <dt>مک اجازه می‌خواهد</dt><dd>اگر پرسید که ترمینال می‌تواند پوشهٔ <bdi>Downloads</bdi> را ببیند، <bdi>Allow</bdi> را بزن.</dd>
+  </dl></details>
+  <div class="also">
+    <div><h3>یک متن بلند</h3><p>یک فایل متنی ساده، با پسوند <bdi>.txt</bdi>، در پوشهٔ برنامه بگذار و یک فایل صدا بگیر؛ برنامه خودش متن را جمله به جمله می‌خواند. فایل <bdi>Word</bdi> و فایل معمولی <bdi>TextEdit</bdi> متن ساده نیست: در <bdi>TextEdit</bdi> از منوی <bdi>Format</bdi> گزینهٔ <bdi>Make Plain Text</bdi> را بزن و بعد ذخیره کن.</p><div class="codebox"><pre><code>bin/hz say --file ketab.txt <span class="nb">-o ketab.wav</span> <span class="nb">--speed 0.9</span></code></pre></div></div>
+    <div><h3>در برنامهٔ پایتون خودت</h3><p>یک بار بالا می‌آید و از آن پس هر جمله را در کسری از ثانیه می‌سازد. فایلت را در همین پوشه بگذار و با <bdi>.venv/bin/python</bdi> اجرایش کن.</p><div class="codebox"><pre><code>from hezar.speak import Speaker
+import soundfile
+
+say = Speaker()
+sound, info = say("سلام، حال شما چطور است؟", speed=1.1)
+soundfile.write("salam.wav", sound, 24000)</code></pre></div></div>
+  </div>
+</div></section>
+
+<section id="trust" aria-labelledby="h-trust"><div class="wrap trust">
+  <h2 id="h-trust">چقدر می‌شود رویش حساب کرد؟</h2>
+  <div class="facts">
+    <p><b class="n">۵ واژه از ۱۰۰</b> در متن بلند تقریباً همین‌قدر واژه را اشتباه می‌خواند. دوسوم خطاها بر سر کسرهٔ اضافه است، همان «ـِ» کوتاه در «کتابِ من»، و با یک نشانه درست می‌شود.</p>
+    <p><b class="n">۴۴ برابر</b> روی مک ما (<bdi>M2 Pro</bdi>) صدای متن بلند را ۴۴ تا ۵۱ برابر تندتر از پخش خودش ساخت: یک ساعت صدا در کمتر از یک دقیقه و نیم. یک جملهٔ کوتاه، با روشن شدن برنامه، حدود دو ثانیه زمان می‌برد.</p>
+    <p><b class="n">حرفش فهمیده می‌شود</b> یک برنامهٔ تبدیل گفتار به متن ۴۴۲ جملهٔ تازه را شنید و نوشت. حرف به حرف که حساب کنیم، همان‌قدر اشتباه داشت که با ضبط یک انسان؛ واژه به واژه، ۰٫۶ واحد درصد بیشتر. طبیعی بودن صدا را این نمره نمی‌سنجد؛ آن را تا امروز فقط یک نفر با گوش داوری کرده است.</p>
+    <p><b class="n">فقط یک مک</b> برنامه را فقط روی همان مک آزموده‌ایم؛ روی تراشه‌های دیگر اپل، مک‌های اینتل، ویندوز و لینوکس نه.</p>
+  </div>
+  <p class="quiet">متنی که می‌نویسی از مک بیرون نمی‌رود. راه اینترنت را هم به روی برنامه بستیم و باز همان صدا را ساخت.</p>
+</div></section>
+
+<nav class="paths" aria-label="صفحه‌های دیگر">
+  <a href="how.html"><img src="img/lake-night.webp" alt="" loading="lazy">چطور ساخته شد</a>
+  <a class="day" href="next.html"><img src="img/lake-spring.webp" alt="" loading="lazy">قدم بعدی</a>
+</nav>
+</main>
+<footer><div class="wrap">
+  <img src="img/logo-night.webp" alt="هزاردستان" width="1400" height="485" loading="lazy">
+  <div>
+    <p>صدای برنامه از ضبط‌های آزاد مجموعهٔ <a href="https://huggingface.co/datasets/MahtaFetrat/Mana-TTS">Mana</a> یاد گرفته شده و ساختگی است؛ آن را به نام هیچ آدم واقعی‌ای پخش نکن. آن ضبط‌ها مجوز آزاد CC0 دارند، ولی رضایت خود گوینده به صدای ساختگی جایی ثبت نشده است؛ تا وقتی ثبت نشود، این صدا فقط برای کار شخصی و پژوهشی است.</p>
+    <p>برنامه بر پایهٔ <a href="https://github.com/n4ze3m/tiny-voca">tiny-voca</a> و <a href="https://huggingface.co/mehdi-hf/persian-g2p-tiny">persian-g2p-tiny</a> ساخته شده است. همهٔ منبع‌ها و مجوزها در <a href="how.html#sources">صفحهٔ «چطور ساخته شد»</a> آمده است.</p>
+    <p>این پروژه به گروه فناوری هزاردستان ربطی ندارد.</p>
+  </div>
+</div></footer>
+</body>
+</html>
