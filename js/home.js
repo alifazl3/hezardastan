@@ -3,7 +3,6 @@ import { player, words, Grove, copyButtons, fa, el, calm } from './ui.js';
 import { Lake } from './lake.js';
 import { Chrome } from './chrome.js';
 import { PERCHED, VIEW, GLINTS, STAR, BEAK } from './mark.js';
-import { DOWNLOAD } from './links.js';
 
 const $ = (s) => document.querySelector(s), file = (name) => `audio/${name}.m4a`;
 const SVG = (d, box, cls) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); s.setAttribute('viewBox', box); s.setAttribute('class', cls); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', d); s.append(p); return s; };
@@ -60,7 +59,6 @@ hear.onclick = () => { const name = build(); player.toggle(file(name), { maker: 
 const SAYS = { lion: [['می‌خواند ', 'شیرِ سلطانِ جنگل است', '، که معنا ندارد.'], ['حالا درست می‌خواند: ', 'شیر، سلطانِ جنگل است', '.']], seal: [['می‌خواند ', 'مِهر', '، یعنی محبت یا ماه مهر.'], ['حالا درست می‌خواند: ', 'مُهر', '، همان که پای نامه می‌زنند.']] };
 document.querySelectorAll('.try').forEach((row) => { const w = row.querySelector('.word'), key = row.dataset.clip; w.onclick = () => { const on = w.getAttribute('aria-pressed') !== 'true'; w.setAttribute('aria-pressed', on); w.textContent = on ? w.dataset.on : w.dataset.off; const [a, q, z] = SAYS[key][+on]; row.querySelector('.is').replaceChildren(a, el('q', { textContent: q }), z); player.play(file(`${key}-${+on}`), { fail() { row.querySelector('.is').append(' صدایش پخش نشد؛ صفحه را یک بار تازه کن.'); } }); }; });
 
-if (DOWNLOAD) { const a = $('#get'); a.href = DOWNLOAD; a.removeAttribute('aria-disabled'); $('#pending').remove(); }
 copyButtons();
 
 document.documentElement.classList.add('awake');

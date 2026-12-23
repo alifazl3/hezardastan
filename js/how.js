@@ -6,7 +6,6 @@ import RINGS from '../data/rings.js';
 import XRAY from '../data/xray.js';
 import MACHINE from '../data/machine.js';
 import SHELF from '../data/shelf.js';
-import { REPOSITORY } from './links.js';
 
 const $ = (s) => document.querySelector(s), NS = 'http://www.w3.org/2000/svg', svg = (tag, props = {}, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(props)) e.setAttribute(k, v); e.append(...kids); return e; };
 const PLAY = 'M3 2.2v11.6a.8.8 0 0 0 1.2.7l9.2-5.8a.8.8 0 0 0 0-1.4L4.2 1.5A.8.8 0 0 0 3 2.2Z', STOP = 'M3.4 2.6h9.2c.5 0 .8.3.8.8v9.2c0 .5-.3.8-.8.8H3.4a.8.8 0 0 1-.8-.8V3.4c0-.5.3-.8.8-.8Z', face = (b, on, text) => { b.querySelector('path').setAttribute('d', on ? STOP : PLAY); b.querySelector('span').textContent = text; };
@@ -97,6 +96,5 @@ $('#owed').append(head('چه چیزی', 'نام', 'سازنده', 'مجوز'), e
 for (const s of SHELF) $('#shelf').append(el('li', {}, el('a', { href: `reports/${s.file}.html` }, el('b', { textContent: s.title }), el('span', { textContent: s.size }), el('small', { textContent: s.text }))));
 if (location.hash === '#sources') { $('#sources').open = true; $('#sources').scrollIntoView(); } addEventListener('hashchange', () => { if (location.hash === '#sources') $('#sources').open = true; });
 
-if (REPOSITORY) $('#code').replaceChildren('کد برنامه ', el('a', { href: REPOSITORY, textContent: 'در همین نشانی' }), ' است.');
 
 document.documentElement.classList.add('awake');
